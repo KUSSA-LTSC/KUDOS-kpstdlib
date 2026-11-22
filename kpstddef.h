@@ -24,6 +24,10 @@ typedef wchar_t wt;
 typedef unsigned short us;
 typedef signed short is;
 
+// kp 通用返回结构体
+// kbol：状态，当 bool 用，只能用 0来判断失败
+// koto：通用返回槽，ux，可能是数字，也可能是指针，
+//       具体装什么由返回 kp 的函数自己定义，调用前看该函数注释
 typedef struct kpstruct
 {
     ux kbol;
@@ -31,7 +35,7 @@ typedef struct kpstruct
 }kp;
 
 
-#define kk void
+// #define kk void
 
 // #define lq *(ux*)
 // #define lb *(uc*)
