@@ -10,8 +10,8 @@ echo === 2. 编译 C 拓展库  ===
 cl /nologo /utf-8 /c kp_stdex.c /W4
 if errorlevel 1 goto :fail
 
-::echo === 3. 编译业务代码并链接生成 test.exe ===
 :: 注意这里只有 test.c，以及两个 obj 文件
+::echo === 3. 编译业务代码并链接生成 test.exe ===
 ::cl /nologo /utf-8 test.c kp_stdex.obj kpstdlib.obj /link kernel32.lib user32.lib gdi32.lib
 ::if errorlevel 1 goto :fail
 

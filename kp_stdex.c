@@ -24,6 +24,57 @@
 
 #include "kp_zini.c"
 
+// 通用部分：
+
+// 设置当前目录函数
+// 初始化时候可以用，禁止多线程
+// 只能判断返回 0为失败！
+ux ke_stcdir(void)
+{
+
+    wt filename[MAX_PATH];
+
+    // 强制临时变量
+    // 获取文件名
+    ux n = GetModuleFileNameW(nl, filename, MAX_PATH);
+    // 处理
+    { // 错误处理
+        if (n == 0)
+        {
+            // kp_error(nl, L"拿文件名字时候出错");
+            return 0;
+        }
+        // 文件名太长
+        if (n >= MAX_PATH)
+        {
+            // kp_error(nl, L"文件名或路径太长");
+            return 0;
+        }
+    }
+    // 去掉文件名
+    wt *p = wcsrchr(filename, L'\\');
+    // 设置目录
+    {
+        if (p)
+        {
+            *(p + 1) = L'\0';
+        }
+        else
+        {
+            // kp_error(nl, L"文件名字里面没有反斜杠");
+            return 0;
+        }
+        // 设置目录
+        if (SetCurrentDirectoryW(filename) == 0)
+        {
+            // kp_error(nl, L"设置当前目录失败");
+            return 0;
+        }
+    }
+
+    return 1;
+}
+
 // 更新日志：
 
 /*
@@ -53,5 +104,9 @@
     zini：终于可以解析数字了
     还让 ai 帮我写了个测试，目前看都通过了，不过我有这些还远远不够去写软件
     啊，注释还没补上去呢
+
+2026年11月27日
+
+    进行了一些破坏性的名字更改，为了让名字更统一和容易辨认
 
 */
