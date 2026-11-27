@@ -18,24 +18,24 @@
 // 默认已经设置了目录或者提供了完整的文件名
 // （标志，文件名，缓冲区，缓冲区长度）
 // 标志默认填 0就好，失败返回 0
-ux ke_zini_read_ini_file(ux bitmap, const wt *filename, uc *bu, ux buflen);
+ux ke_zini_load(ux bitmap, const wt *filename, uc *bu, ux buflen);
 
 // 检查配置文件函数
 // （缓冲区指针，字符串长）
 // 合法 Kikuri 配置文件返回 1，非法返回 0
-ux ke_zini_verify_ini(const uc *zone, ux zlen);
+ux ke_zini_verify(const uc *zone, ux zlen);
 
 // 解配置文件函数
 // （缓冲区，段名，标签，键名）
 // 返回文本指针，失败返回 0
-uc *ke_zini_get_valstr_px(rp zone, rp section, rp label, rp key);
+uc *ke_zini_locate(rp zone, rp section, rp label, rp key);
 
 
 // 找到键值后复制
 // （键值指针，标志，目标缓冲区，目标缓冲区长度）
 // 标志目前给 0就可以
 // 成功返回指针，失败或空内容返回 0
-uc *ke_zini_cpyval(const uc *src, ux bitmap, uc *dst, ux dstlen);
+uc *ke_zini_cpystr(const uc *src, ux bitmap, uc *dst, ux dstlen);
 
 // 子函数：找到键值后转换成无符号数字
 // （键值起始指针，长度）
@@ -48,11 +48,11 @@ kp ke_zini_vatoi(const uc *src, ux srclen);
 // 键值变成无符号数字
 // （缓冲区，段，标签，键名）
 // 注意返回的是kp结构体
-kp ke_zini_val_atou(rp zone, rp section, rp label, rp key);
+kp ke_zini_atou(rp zone, rp section, rp label, rp key);
 
 // 键值变成有符号数字
 // （缓冲区，段，标签，键名）
 // 注意返回的是kp结构体
-kp ke_zini_val_atoi(rp zone, rp section, rp label, rp key);
+kp ke_zini_atoi(rp zone, rp section, rp label, rp key);
 
 #endif

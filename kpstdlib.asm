@@ -147,18 +147,40 @@ first_comment:
             ; KPSTDLIB_CORE
 
                 ; CoreInit
+                    ; Kpicproc
                 ; String
-                ; Calc
+                    ; String
+                    ; Memory
                 ; Math
-                ; Time
+                    ; Calc
+                    ; Time
                 ; Text
-                ; Encode
-                ; Decode
-                ; Input
-                ; Output
-                ; StdApiWrap
-                ; DebugEditionWrap
+                    ; TextFormat
+                    ; Encode
+                    ; Decode
+                ; IO
+                    ; Input
+                    ; Output
+                ; Wrap
+                    ; StdApiWrap
+                    ; DebugEditionWrap
 
+            ; KPSTDLIB_STDEX
+
+                ; ...
+
+            ; 文件名称示例：
+
+                ; kpstdlib.asm
+                ; 核心文件
+
+                ; kp_string.asm
+                ; 实际上是 String 集下的 String 子集
+
+                ; kp_memory.asm
+                ; 实际上是 String 集下的 Memory 子集
+
+            ; 保留的拓展集名字
             ; ExtensionNameReservation
 
                 ; AL-1S
