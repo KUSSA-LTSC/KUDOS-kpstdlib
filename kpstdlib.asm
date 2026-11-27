@@ -151,19 +151,28 @@ first_comment:
                 ; String
                     ; String
                     ; Memory
+                    ; Caseless
+                    ; Fuzzy
                 ; Math
                     ; Calc
                     ; Time
                 ; Text
                     ; TextFormat
-                    ; Encode
-                    ; Decode
+                    ; Code
                 ; IO
                     ; Input
                     ; Output
                 ; Wrap
                     ; StdApiWrap
                     ; DebugEditionWrap
+                ; Database
+                    ; Database
+                ; Network
+                    ; Network
+                ; System
+                    ; System
+                ; Crypto
+                    ; Crypto
 
             ; KPSTDLIB_STDEX
 
@@ -712,6 +721,15 @@ update_log:
     ; 以后干脆只有主干和拓展写版本号算了吧
     ; 新增一个重置初始化标志位的函数，但是还没做重置表的
     ; 拓展部分的更新看隔壁吧
+
+; 2026年11月22日
+
+    ; 主文件部分只更改了一部分注释和文档
+    ; 拓展部分更新看隔壁，没有功能更新
+    ; 本来打算开 kp_time.asm ，结果看电影去了
+    ; 这个库在我的相关知识完善之前基本不会再有很大很大的动作
+    ; 或者说我很长一段时间都不会尝试写新的软件
+    ; 接下来可能学习比较忙，或者更多时间去看动漫吧
 
 update_log_end:
 
