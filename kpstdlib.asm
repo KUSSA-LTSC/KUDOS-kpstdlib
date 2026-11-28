@@ -401,7 +401,7 @@ section .data
 align   16
 
 kpic_string:
-    .strlen dq k1_strlen_2610
+    .strlen dq k2_strlen_2611
     .strchr dq k1_strchr_2610
     .memcmp dq k1_memcmp_2610
     .strstr dq k1_strstr_2611
@@ -722,7 +722,7 @@ update_log:
     ; 新增一个重置初始化标志位的函数，但是还没做重置表的
     ; 拓展部分的更新看隔壁吧
 
-; 2026年11月22日
+; 2026年11月27日
 
     ; 主文件部分只更改了一部分注释和文档
     ; 拓展部分更新看隔壁，没有功能更新
@@ -730,6 +730,12 @@ update_log:
     ; 这个库在我的相关知识完善之前基本不会再有很大很大的动作
     ; 或者说我很长一段时间都不会尝试写新的软件
     ; 接下来可能学习比较忙，或者更多时间去看动漫吧
+
+; 2026年11月28日
+
+    ; 从今天开始停止提供 legacy_kpstdlib.asm，为了减少体积
+    ; 其仍然可以在历史文件里面找到，以后可能考虑丢文档里
+    ; 默认的 strlen 现在升级到 k2 版本
 
 update_log_end:
 

@@ -318,6 +318,84 @@ k1_movsb_2611:
 
 
 
+section k2 code
+
+; 类UCRT的strlen
+; （字符串地址）
+k2_strlen_2611:
+
+    mov rdx, rcx
+    mov r9,  rcx
+    and rdx, -16 ;暴力对齐
+    sub rcx, rdx
+
+    pxor     xmm1, xmm1
+    movdqa   xmm0, [rdx]
+    pcmpeqb  xmm0, xmm1
+    pmovmskb r8d,  xmm0
+
+    shr  r8d, cl ;除去无用掩码
+    test r8,  r8
+    jnz  .found  ;不为零说明找到
+
+    test rdx, 16
+    ;检查对齐32位
+    jz   .ssego  ;如果第四位有，说明加上十六直接就是对齐32字节
+
+    add rdx, 16 ;不然就还要单独处理16字节，再对齐
+
+    movdqa   xmm0, [rdx]
+    pcmpeqb  xmm0, xmm1
+    pmovmskb r8d,  xmm0
+
+    test r8d, r8d
+    jnz  .gofind
+
+;准备工作
+.ssego:
+    add rdx, 16
+.sseloop:
+
+    movdqa   xmm0, [rdx]
+    movdqa   xmm2, [rdx+16]
+    pcmpeqb  xmm0, xmm1
+    pcmpeqb  xmm2, xmm1
+    pmovmskb r8d,  xmm0
+    pmovmskb eax,  xmm2
+    
+    shl  eax, 16   ;掩码高位
+    or   r8d, eax  ;合并掩码
+    test r8d, r8d
+    jnz  .ssefound
+
+    add rdx, 32
+    jmp .sseloop
+
+.gofind:
+
+    bsf rax, r8
+    sub rdx, r9
+    add rax, rdx
+    
+    ret
+
+.found:
+
+    bsf rax, r8
+
+    ret
+
+.ssefound:
+
+    bsf rax, r8
+
+    sub rdx, r9
+    add rax, rdx
+    ret
+
+
+
+
 
 section k5 code
 
