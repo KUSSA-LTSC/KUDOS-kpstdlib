@@ -324,6 +324,13 @@ kpic_global_list:
 
     .text_end:
 
+    ; 时间
+    .time:
+
+    global kp_ft2rt
+
+    .time_end:
+
 kpic_global_list_end:
 
 include_file_list:
@@ -331,6 +338,7 @@ include_file_list:
 %include 'kp_string.asm'
 %include 'kp_win32api.asm'
 %include 'kp_text.asm'
+%include 'kp_time.asm'
 
 include_file_list_end:
 
@@ -394,6 +402,14 @@ kp_text:
 
 kp_text_end:
 
+section kpifuncs code
+
+kp_time:
+
+    ; ft2rt
+    ksjf kpic_time, ft2rt, kp
+
+kp_time_end:
 
 
 section .data
@@ -429,6 +445,12 @@ kpic_text:
     .chks_atoi dq k1_chks_atoi_2611
 
 kpic_text_end:
+
+kpic_time:
+
+    .ft2rt dq k1_ft2rt_2611
+
+kpic_time_end:
     
 section .data
 
