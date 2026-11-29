@@ -1,6 +1,6 @@
 ; kpstdlib.asm
 
-; 版本：0.1.19.2611
+; 版本：0.1.20.2611
 ; 开发代号：Horizon
 
 ; 不是和UCRT水火不容，是我不满意的函数才会自己写
@@ -159,35 +159,45 @@ first_comment:
                 ; Text
                     ; TextFormat
                     ; Code
+                    ; StdWCS
                 ; IO
                     ; Input
                     ; Output
                 ; Wrap
                     ; StdApiWrap
                     ; DebugEditionWrap
-                ; Database
+
+                ; Unknown:
+
                     ; Database
-                ; Network
+                        ; Database
                     ; Network
-                ; System
+                        ; Network
                     ; System
-                ; Crypto
+                        ; System
                     ; Crypto
+                        ; Crypto
 
             ; KPSTDLIB_STDEX
 
-                ; ...
+                ; 基础拓展，但是也是库的必要部分
 
             ; 文件名称示例：
 
-                ; kpstdlib.asm
-                ; 核心文件
+                ; KPSTDLIB
 
-                ; kp_string.asm
-                ; 实际上是 String 集下的 String 子集
+                    ; kpstdlib.asm
+                    ; 核心文件
 
-                ; kp_memory.asm
-                ; 实际上是 String 集下的 Memory 子集
+                    ; kp_string.asm
+                    ; 实际上是 String 集下的 String 子集
+
+                    ; kp_memory.asm
+                    ; 实际上是 String 集下的 Memory 子集
+
+                ; 所有必要部分都是 kp 开头，汇编的核心文件是 kpstdlib.asm
+                ; kp_*.asm是汇编，kp_*.c是基础拓展，其它依赖基础库的拓展会有别的前缀
+                ; 而且其它依赖基础库的拓展不会在这个文件夹，只用头文件和 .obj 来调用基础库
 
             ; 保留的拓展集名字
             ; ExtensionNameReservation
@@ -211,8 +221,6 @@ first_comment:
                 ; Guangdong
                 ; Jealousy
                 ; Quotient
-
-                ; Thunder
 
         ; 注意：数字前缀永远不会直接导出，必须通过给init传不同参数来启用
 
@@ -316,20 +324,27 @@ kpic_global_list:
     ; 文本处理
     .text:
 
-    global kp_itoa
-    global kp_atou
-    global kp_chks_atou
-    global kp_atoi
-    global kp_chks_atoi
+        global kp_itoa
+        global kp_atou
+        global kp_chks_atou
+        global kp_atoi
+        global kp_chks_atoi
 
     .text_end:
 
     ; 时间
     .time:
 
-    global kp_ft2rt
+        global kp_ft2rt
 
     .time_end:
+
+    ; 文本编码
+    .code:
+
+        global kp_u8wc
+
+    .code_end:
 
 kpic_global_list_end:
 
@@ -339,6 +354,7 @@ include_file_list:
 %include 'kp_win32api.asm'
 %include 'kp_text.asm'
 %include 'kp_time.asm'
+%include 'kp_code.asm'
 
 include_file_list_end:
 
@@ -351,16 +367,12 @@ kp_string:
 
     ; strlen
     ksjf kpic_string, strlen, kp
-
     ; strchr
     ksjf kpic_string, strchr, kp
-
     ; memcmp
     ksjf kpic_string, memcmp, kp
-
     ; strstr
     ksjf kpic_string, strstr, kp
-
     ; movsb
     ksjf kpic_string, movsb, kp
 
@@ -411,6 +423,15 @@ kp_time:
 
 kp_time_end:
 
+section kpifuncs code
+
+kp_code:
+
+    ; u8wc
+    ksjf kpic_code, u8wc, kp
+
+kp_code_end:
+
 
 section .data
 
@@ -451,6 +472,12 @@ kpic_time:
     .ft2rt dq k1_ft2rt_2611
 
 kpic_time_end:
+
+kpic_code:
+
+    .u8wc dq k1_u8wc_main_2611
+
+kpic_code_end:
     
 section .data
 
@@ -758,6 +785,18 @@ update_log:
     ; 从今天开始停止提供 legacy_kpstdlib.asm，为了减少体积
     ; 其仍然可以在历史文件里面找到，以后可能考虑丢文档里
     ; 默认的 strlen 现在升级到 k2 版本
+    ; 新增 kp_time.asm，目前只有 kp_ft2rt 一个函数
+    ; 上传的版本通常会落后一到两个修订号
+    ; 如果 time 能是台时光机的话，能让我回到过去吧
+    ; 以后可能会有基础的宽字符支持，大概率标量
+    ; 基础宽字符主打一个应急能用就行
+    ; 至少会有转换 utf-8编码的函数
+
+; 2026年11月29日
+
+    ; 今天没有更新
+    ; 假的，有的
+    ; 新增 kp_code.asm，目前只有 kp_u8wc，一个函数
 
 update_log_end:
 

@@ -28,6 +28,7 @@
 #include "kp_win32api.h"
 #include "kp_text.h"
 #include "kp_time.h"
+#include "kp_code.h"
 
 // 重新设置标志位，仅适用于虚拟机换 CPU的场景
 // 一个参数，给 0就行，因为现在没有用上
