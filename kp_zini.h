@@ -30,7 +30,6 @@ ux ke_zini_verify(const uc *zone, ux zlen);
 // 返回文本指针，失败返回 0
 uc *ke_zini_locate(rp zone, rp section, rp label, rp key);
 
-
 // 找到键值后复制
 // （键值指针，标志，目标缓冲区，目标缓冲区长度）
 // 标志目前给 0就可以
@@ -54,5 +53,12 @@ kp ke_zini_atou(rp zone, rp section, rp label, rp key);
 // （缓冲区，段，标签，键名）
 // 注意返回的是kp结构体
 kp ke_zini_atoi(rp zone, rp section, rp label, rp key);
+
+// 找到键值后复制以管道符结尾字符串
+// （键值指针，标志，目标缓冲区，目标缓冲区长度）
+// 标志目前给 0就可以
+// 成功返回指针，失败或空内容返回 0
+// 推荐给路径使用
+uc *ke_zini_cpydir(const uc *src, ux bitmap, uc *dst, ux dstlen);
 
 #endif
