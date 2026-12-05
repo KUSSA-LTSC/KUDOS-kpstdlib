@@ -285,3 +285,205 @@ k1_u8wc_main_2611:
 .npointer:
     xor rax, rax
     ret
+
+
+; utf16le解码单字符，内部函数
+; 默认已经设置好 rsi 和 rdi
+; rax = 0 说明失败
+; 破坏 rax rdx r10 r11
+; 自动变更 rcx rsi rdi
+k1_code_utf16le_single_word_decode_inside_2612:
+
+    lodsw
+
+    cmp ax, 0xD800
+    jb  .bmp
+
+    cmp ax, 0xE000
+    jae .bmp
+
+    cmp ax, 0xDC00
+    jae .lowexit
+
+; 剩下都是高代理
+
+    movzx edx, ax
+    lodsw
+    
+    cmp ax, 0xDC00
+    jb  .errhigh
+    cmp ax, 0xDFFF
+    ja  .errhigh
+
+    sub rcx, 2
+
+    and eax, 0x03FF
+    and edx, 0x03FF
+
+    shl edx, 10
+    lea edx, [edx+eax+0x10000]
+
+    mov r11b, dl
+    and r11b, 0x3F
+    or  r11b, 0x80
+    shr edx,  6
+    mov r10b, dl
+    and r10b, 0x3F
+    or  r10b, 0x80
+    shr edx,  6
+    mov al,   dl
+    and al,   0x3F
+    or  al,   0x80
+    shr edx,  6
+    or  dl,   0xF0
+
+    mov [rdi],   dl
+    mov [rdi+1], al
+    mov [rdi+2], r10b
+    mov [rdi+3], r11b
+
+    add rdi, 4
+    ; ax肯定不是 0
+    ret
+
+
+
+.bmp:
+
+    cmp ax, 0x0080
+    jb  .one
+    cmp ax, 0x0800
+    jb  .two
+    
+; 三字节
+
+    movzx edx,  ax
+    mov   r10b, al
+    and   r10b, 0x3F
+    or    r10b, 0x80
+    shr   edx,  6
+    and   edx,  0x3F
+    or    dl,   0x80
+    shr   ax,   12
+    and   ax,   0x0F
+    or    al,   0xE0
+    stosb
+    mov   al,   dl
+    stosb
+    mov   al,   r10b
+    stosb
+    dec   rcx
+    ret
+
+.one:
+
+    stosb
+    dec rcx
+    ret
+
+.two:
+
+    movzx edx, ax
+    and   dx,  0x3F
+    or    dl,  0x80
+    shr   ax,  6
+    or    ax,  0xC0
+    stosb
+    mov   ax,  dx
+    stosb
+    dec   rcx
+    ret 
+
+.errhigh:
+
+    sub rsi, 2
+
+.lowexit:
+
+    sub rsi, 2
+    xor eax, eax
+    ret
+
+; utf16let8主函数
+;（源，字符数，目标，目标长字节数）
+;源长是负数自动算，目标长必须是源长的2倍及以上
+;返回值：错误（空指针，长度不够，字符错误）为0
+; 成功返回的是末尾字节\0的地址
+k1_wcu8_main_2612:
+
+    test rcx, rcx
+    jz   .nullpointer
+    test r8,  r8
+    jz   .nullpointer
+
+    test r9, r9
+    jz   .nullpointer
+
+    mov byte [r8], 0
+
+    test rdx, rdx
+    jz   .nullpointer
+    jns  .havestrlen
+
+    push rcx
+    push r8
+    push r9
+
+    adod
+    shadow
+    call kp_wcslen
+    pdod
+
+    pop r9
+    pop r8
+    pop rcx
+
+    mov rdx, rax
+
+.havestrlen:
+
+    lea rax, [rdx+rdx*2+1]
+    cmp rax, r9
+    ja  .nullpointer
+
+    mov ax, [rcx+rdx*2-2]
+    and ax, 0b1111110000000000
+    cmp ax, 0b1101100000000000
+    je  .nullpointer
+
+    push rsi
+    push rdi
+
+    cld
+
+    mov rsi, rcx
+    mov rdi, r8
+
+    mov rcx, rdx
+    xor eax, eax
+
+.main:
+
+    call k1_code_utf16le_single_word_decode_inside_2612
+    test rax, rax
+    jz   .error
+    test rcx, rcx
+
+jnz .main
+
+    mov byte [rdi], 0
+    mov rax,        rdi
+    pop rdi
+    pop rsi
+    ret
+
+.error:
+
+    pop rdi
+    pop rsi
+
+.nullpointer:
+
+    xor eax, eax
+    ret
+

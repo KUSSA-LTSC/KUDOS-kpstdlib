@@ -112,5 +112,7 @@ ux ke_stcdir(void)
 2026年12月4日
 
     新增 ke_zini_cpydir
+    修改 zini_load函数，现在升级为 win32api 版本，不再依赖标准库
+    行为略有不同，取消了检查，返回值只保证 0失败，注释保留旧版
 
 */

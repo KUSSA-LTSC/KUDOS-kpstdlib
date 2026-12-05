@@ -29,6 +29,10 @@
 #include "kp_text.h"
 #include "kp_time.h"
 #include "kp_code.h"
+#include "kp_stdwcs.h"
+
+// stdex
+#include "kp_stdex.h"
 
 // 重新设置标志位，仅适用于虚拟机换 CPU的场景
 // 一个参数，给 0就行，因为现在没有用上

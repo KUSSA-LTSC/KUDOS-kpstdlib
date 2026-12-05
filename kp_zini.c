@@ -17,12 +17,12 @@
 // 自我包含
 #include "kp_zini.h"
 
-
-
+// 旧版实现保留
 // 打开配置文件函数
 // 默认已经设置了目录或者提供了完整的文件名
 // （标志，文件名，缓冲区，缓冲区长度）
 // 标志默认填 0就好，失败返回 0
+/*
 ux ke_zini_load(ux bitmap, const wt *filename, uc *bu, ux buflen)
 {
     (void)bitmap;
@@ -58,6 +58,53 @@ ux ke_zini_load(ux bitmap, const wt *filename, uc *bu, ux buflen)
         return 0;
     }
     return 1;
+}
+*/
+
+// 打开配置文件函数
+// 默认已经设置了目录或者提供了完整的文件名
+// （标志，文件名，缓冲区，缓冲区长度）
+// 标志默认填 0就好，失败返回 0
+ux ke_zini_load(ux bitmap, const wt *filename, uc *bu, ux buflen)
+{
+    (void)bitmap;
+    if (not buflen)
+    {
+        return 0;
+    }
+    HANDLE h = CreateFileW(filename, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (h == INVALID_HANDLE_VALUE)
+    {
+        return 0;
+    }
+
+    LARGE_INTEGER filesize;
+    BOOL b = GetFileSizeEx(h, &filesize);
+    if (not b)
+    {
+        CloseHandle(h);
+        return 0;
+    }
+
+    if ((ux)filesize.QuadPart >= buflen or filesize.QuadPart == 0 or filesize.QuadPart > (ui)-1)
+    {
+        CloseHandle(h);
+        return 0;
+    }
+    DWORD readsize = 0;
+    b = ReadFile(h, bu, (ui)filesize.QuadPart, &readsize, NULL);
+    if (not b){
+        CloseHandle(h);
+        return 0;
+    }
+    if (readsize != (ui)filesize.QuadPart)
+    {
+        CloseHandle(h);
+        return 0;
+    }
+    CloseHandle(h);
+    *(bu + readsize) = 0;
+    return (ux)filesize.QuadPart;
 }
 
 // 检查配置文件函数
@@ -163,7 +210,7 @@ uc *ke_zini_cpystr(const uc *src, ux bitmap, uc *dst, ux dstlen)
     }
     kp_movsb(src, a, dst, dstlen);
     dst[a] = 0;
-    return (uc * )((ux)src + a);
+    return (uc *)((ux)src + a);
 }
 
 // 子函数：找到键值后转换成无符号数字
@@ -239,7 +286,7 @@ uc *ke_zini_cpydir(const uc *src, ux bitmap, uc *dst, ux dstlen)
     }
     kp_movsb(src, a, dst, dstlen);
     dst[a] = 0;
-    return (uc * )((ux)src + a);
+    return (uc *)((ux)src + a);
 }
 
 #endif

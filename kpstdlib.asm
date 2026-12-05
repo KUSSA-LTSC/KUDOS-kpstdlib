@@ -353,18 +353,33 @@ kpic_global_list:
     .code:
 
         global kp_u8wc
+        global kp_wcu8
 
     .code_end:
+
+    ; 基础宽字符
+    .stdwcs:
+
+        global kp_wcslen
+    
+    .stdwcs_end:
 
 kpic_global_list_end:
 
 include_file_list:
 
+; 字符串、内存
 %include 'kp_string.asm'
+; 基础 win32api 封装
 %include 'kp_win32api.asm'
+; 文本处理
 %include 'kp_text.asm'
+; 时间
 %include 'kp_time.asm'
+; 文本编码
 %include 'kp_code.asm'
+; 基础宽字符
+%include 'kp_stdwcs.asm'
 
 include_file_list_end:
 
@@ -439,8 +454,17 @@ kp_code:
 
     ; u8wc
     ksjf kpic_code, u8wc, kp
+    ; wcu8
+    ksjf kpic_code, wcu8, kp
 
 kp_code_end:
+
+section kpifuncs code
+
+kp_stdwcs:
+
+    ; wcslen
+    ksjf kpic_stdwcs, wcslen, kp
 
 
 section .data
@@ -448,6 +472,7 @@ section .data
 align   16
 
 kpic_string:
+
     .strlen dq k2_strlen_2611
     .strchr dq k1_strchr_2610
     .memcmp dq k1_memcmp_2610
@@ -486,8 +511,15 @@ kpic_time_end:
 kpic_code:
 
     .u8wc dq k1_u8wc_main_2611
+    .wcu8 dq k1_wcu8_main_2612
 
 kpic_code_end:
+
+kpic_stdwcs:
+
+    .wcslen dq k1_wcslen_2612
+
+kpic_stdwcs_end:
     
 section .data
 
@@ -572,6 +604,11 @@ kpicinit:
 
     ret
 
+.stdwcs:
+
+    kslf kpic_stdwcs, wcslen, k7_wcslen_2612
+
+    ret
 
 
 kpicinit_end:
