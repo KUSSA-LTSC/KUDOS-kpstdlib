@@ -187,8 +187,10 @@ k1_u8wc_main_2611:
     test r9, r9
     jz   .npointer
 
+    mov word [r8], 0
+
     test rdx, rdx
-    jz   .npointer
+    jz   .nl
     jns  .havestrlen
 
     push rcx
@@ -286,6 +288,10 @@ k1_u8wc_main_2611:
     xor rax, rax
     ret
 
+.nl:
+
+    mov rax, r8
+    ret
 
 ; utf16le解码单字符，内部函数
 ; 默认已经设置好 rsi 和 rdi
@@ -422,7 +428,7 @@ k1_wcu8_main_2612:
     mov byte [r8], 0
 
     test rdx, rdx
-    jz   .nullpointer
+    jz   .nl
     jns  .havestrlen
 
     push rcx
@@ -472,7 +478,8 @@ k1_wcu8_main_2612:
 jnz .main
 
     mov byte [rdi], 0
-    mov rax,        rdi
+    
+    mov rax, rdi
     pop rdi
     pop rsi
     ret
@@ -487,3 +494,7 @@ jnz .main
     xor eax, eax
     ret
 
+.nl:
+
+    mov rax, r8
+    ret
