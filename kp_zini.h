@@ -61,4 +61,12 @@ kp ke_zini_atoi(rp zone, rp section, rp label, rp key);
 // 推荐给路径使用
 uc *ke_zini_cpydir(const uc *src, ux bitmap, uc *dst, ux dstlen);
 
+// 封装 atou 和检查
+// （键值起始指针，长度）
+kp ke_zini_vatou(const uc *src, ux srclen);
+
+// 封装 atoi 和检查
+// （键值起始指针，长度）
+kp ke_zini_vatoi(const uc *src, ux srclen);
+
 #endif
