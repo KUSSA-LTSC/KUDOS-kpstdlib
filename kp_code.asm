@@ -215,6 +215,9 @@ k1_u8wc_main_2611:
 
 .havestrlen:
 
+    test rdx, rdx
+    jz   .nl
+
     lea rax, [rdx+rdx+2]
     cmp rax, r9
     ja  .npointer
@@ -447,6 +450,9 @@ k1_wcu8_main_2612:
     mov rdx, rax
 
 .havestrlen:
+
+    test rdx, rdx
+    jz   .nl
 
     lea rax, [rdx+rdx*2+1]
     cmp rax, r9
